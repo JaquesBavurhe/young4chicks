@@ -125,9 +125,6 @@ Core domain models in the project include:
 
 ## Repository
 
-- Homepage: <https://github.com/JBavurhe/Young4ChickS#readme>
-- Issues: <https://github.com/JBavurhe/Young4ChickS/issues>
+- Homepage:(https://github.com/JaquesBavurhe/young4chicks)
 
-## License
 
-This project is licensed under the `ISC` license.
