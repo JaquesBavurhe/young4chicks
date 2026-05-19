@@ -1,0 +1,71 @@
+extends  ./layout
+
+block content
+  .container.mt-4
+    h4.mb-4 Edit Chick Stock
+
+    form.w-50(action=`/manager/chickstock/${stock._id}/update` method="POST" novalidate="")
+      .mb-3
+        label.form-label(for="chickType") Chick Type
+        input.form-control(
+          type="text",
+          name="chickType",
+          id="chickType",
+          value=stock.chickType,
+          required
+        )
+
+      .mb-3
+        label.form-label(for="breed") Breed
+        input.form-control(
+          type="text",
+          name="breed",
+          id="breed",
+          value=stock.breed,
+          required
+        )
+
+      .mb-3
+        label.form-label(for="quantity") Quantity
+        input.form-control(
+          type="number",
+          name="quantity",
+          id="quantity",
+          value=stock.quantity,
+          required
+        )
+
+      .mb-3
+        label.form-label(for="age") Age (days)
+        input.form-control(
+          type="number",
+          name="age",
+          id="age",
+          value=stock.age,
+          required
+        )
+
+      .mb-3
+        label.form-label(for="stockDate") Stock Date
+        input.form-control(
+          type="date",
+          name="stockDate",
+          id="stockDate",
+          value=moment(stock.stockDate).format("YYYY-MM-DD"),
+          required
+        )
+
+      button.btn.btn-primary.me-2(type='submit') Update Stock
+      a.btn.btn-secondary(href='/manager/stock') Cancel
+  //- Validation script
+  script.
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.querySelector('form');
+      form.addEventListener('submit', (e) => {
+        if (!form.checkValidity()) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+        form.classList.add('was-validated');
+      });
+    });

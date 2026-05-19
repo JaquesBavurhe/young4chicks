@@ -1,0 +1,46 @@
+extends ./layout
+
+block content
+  - var activePage = 'stock'
+
+  h4.mb-4 Edit Feed Stock
+
+  form.w-50(action=`/manager/stock/${stock._id}/update` method='POST' novalidate='')
+    
+    // Quantity (bags)
+    .mb-3
+      label.form-label(for='quantity') Quantity (bags)
+      input#quantity.form-control(type='number' name='quantity' min='1' required='' value=stock.quantity)
+      .invalid-feedback Please enter a valid quantity.
+
+    // Stock Date
+    .mb-3
+      label.form-label(for='stockDate') Stock Date
+      input#stockDate.form-control(type='date' name='stockDate' required='' value=stock.stockDate.toISOString().slice(0,10))
+      .invalid-feedback Please select a valid date.
+
+    // Supplier
+    .mb-3
+      label.form-label(for='supplier') Supplier
+      input#supplier.form-control(type='text' name='supplier' required='' value=stock.supplier)
+      .invalid-feedback Supplier name is required.
+
+    // Notes
+    .mb-3
+      label.form-label(for='notes') Notes (optional)
+      textarea#notes.form-control(name='notes' rows='2')= stock.notes
+    
+    button.btn.btn-primary.me-2(type='submit') Update Stock
+    a.btn.btn-secondary(href='/manager/stock') Cancel
+
+    script.
+        document.addEventListener('DOMContentLoaded', () => {
+        const form = document.querySelector('form');
+        form.addEventListener('submit', (e) => {
+            if (!form.checkValidity()) {
+            e.preventDefault();
+            e.stopPropagation();
+            }
+            form.classList.add('was-validated');
+        });
+        });

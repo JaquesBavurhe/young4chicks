@@ -1,0 +1,179 @@
+extends ./layout
+
+block content
+  - var activePage = 'users'
+
+  h4 Edit User
+
+  form#editForm.w-50(
+    action=`/manager/users/${user._id}/update`
+    method='post'
+    novalidate=''
+  )
+    // Full Name
+    .mb-3
+      label.form-label(for='fullName') Full Name
+      .input-group
+        span.input-group-text
+          i.fa.fa-user
+        input#fullName.form-control(
+          type='text'
+          name='fullname'
+          value=user.fullname
+          required=''
+        )
+        .invalid-feedback Full name is required.
+
+    // Age
+    .mb-3
+      label.form-label(for='age') Age
+      .input-group
+        span.input-group-text
+          i.fa.fa-calendar
+        input#age.form-control(
+          type='number'
+          name='age'
+          value=user.age
+          min='20'
+          max='30'
+          required=''
+        )
+        .invalid-feedback Age should be between 20 and 30 years.
+
+    // Gender
+    .mb-3
+      label.form-label(for='gender') Gender
+      .input-group
+        span.input-group-text
+          i.fa.fa-venus-mars
+        select#gender.form-select(
+          name='gender'
+          required=''
+        )
+          option(value='' disabled='') --Select Gender--
+          each g in ['Male','Female','Other']
+            option(
+              value=g
+              selected=(user.gender===g)
+            )= g
+        .invalid-feedback Please select your gender.
+
+    // NIN
+    .mb-3
+      label.form-label(for='nin') National ID Number
+      .input-group
+        span.input-group-text
+          i.fa.fa-id-card
+        input#nin.form-control(
+          type='text'
+          name='nin'
+          value=user.nin
+          required=''
+        )
+        .invalid-feedback NIN is required.
+
+    // Phone
+    .mb-3
+      label.form-label(for='phone') Phone Number
+      .input-group
+        span.input-group-text
+          i.fa.fa-phone
+        input#phone.form-control(
+          type='tel'
+          name='phone'
+          value=user.phone
+          pattern='07[0-9]{8}'
+          required=''
+        )
+        .invalid-feedback Phone number is required.
+
+    // Location
+    .mb-3
+      label.form-label(for='location') District / Location
+      .input-group
+        span.input-group-text
+          i.fa.fa-map-marker-alt
+        input#location.form-control(
+          type='text'
+          name='location'
+          value=user.location
+          required=''
+        )
+        .invalid-feedback Location is required.
+
+    // Email
+    .mb-3
+      label.form-label(for='email') Email Address
+      .input-group
+        span.input-group-text
+          i.fa.fa-envelope
+        input#email.form-control(
+          type='email'
+          name='email'
+          value=user.email
+          required=''
+        )
+        .invalid-feedback Email is required.
+
+    // Role
+    .mb-3
+      label.form-label(for='role') Role
+      .input-group
+        span.input-group-text
+          i.fa.fa-user-tag
+        select#role.form-select(
+          name='role'
+          required=''
+          onchange='toggleFarmerFields(this.value)'
+        )
+          option(value='' disabled='') --Select your role--
+          each r in ['brooderManager','farmer','salesRep']
+            option(
+              value=r
+              selected=(user.role===r)
+            )= r
+        .invalid-feedback Please select your role.
+
+    // Farmer-only fields
+    #farmerFields(
+      class=(user.role==='farmer'?'':'d-none')
+    )
+      .mb-3
+        label.form-label(for='recommenderName') Recommender's Name
+        .input-group
+          span.input-group-text
+            i.fa.fa-user-friends
+          input#recommenderName.form-control(
+            type='text'
+            name='recommenderName'
+            value=user.recommenderName
+          )
+          .invalid-feedback Recommender's name is required.
+
+      .mb-3
+        label.form-label(for='recommenderNin') Recommender's NIN
+        .input-group
+          span.input-group-text
+            i.fa.fa-id-badge
+          input#recommenderNin.form-control(
+            type='text'
+            name='recommenderNin'
+            value=user.recommenderNin
+          )
+          .invalid-feedback Recommender's NIN is required.
+
+    // Password (leave blank to keep existing)
+    .mb-3.position-relative
+      label.form-label(for='password') New Password
+      .input-group
+        span.input-group-text
+          i.fa.fa-lock
+        input#password.form-control(
+          type='password'
+          name='password'
+          placeholder='Enter password if you want to change'
+          minlength='8'
+        )
+      .invalid-feedback Must be at least 8 characters long.
+
+    button.btn.btn-primary(type='submit') Save Changes

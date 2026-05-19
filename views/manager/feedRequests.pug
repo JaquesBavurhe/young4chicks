@@ -1,0 +1,63 @@
+extends ./layout
+
+block content
+
+  // PENDING REQUESTS
+  h4.mt-4 Pending Feed Requests
+  .table-responsive.mt-3
+    table.table.table-hover.table-striped.align-middle
+      thead.table-warning
+        tr
+          th Farmer
+          th Bags Requested
+          th Request Date
+          th Due Date
+          th Actions
+      tbody
+        if pendingRequests.length
+          each req in pendingRequests
+            tr
+              td #{req.user.fullname}
+              td #{req.bagsRequested}
+              td #{moment(req.requestDate).format("DD-MM-YYYY")}
+              td #{moment(req.dueDate).format("DD-MM-YYYY")}
+              td
+                form(action=`/feedRequests/${req._id}/approve`, method="POST", style="display:inline")
+                  button.btn.btn-sm.btn-success(type="submit")
+                    i.fas.fa-check
+                form(action=`/feedRequests/${req._id}/decline`, method="POST", style="display:inline; margin-left:5px")
+                  button.btn.btn-sm.btn-danger(type="submit")
+                    i.fas.fa-times
+        else
+          tr
+            td.text-center(colspan="5") No pending requests.
+
+  // APPROVED REQUESTS
+  h4.mt-5 Approved Feed Requests
+  .table-responsive.mt-3
+    table.table.table-hover.table-striped.align-middle
+      thead.table-success
+        tr
+          th Farmer
+          th Bags Requested
+          th Request Date
+          th Due Date
+          th Status
+          th Actions
+      tbody
+        if approvedRequests.length
+          each req in approvedRequests
+            tr
+              td #{req.user.fullname}
+              td #{req.bagsRequested}
+              td #{moment(req.requestDate).format("DD-MM-YYYY")}
+              td #{moment(req.dueDate).format("DD-MM-YYYY")}
+              td.text-capitalize #{req.status}
+              td
+                if req.status === 'approved'
+                  form(action=`/feedRequests/${req._id}/dispatch`, method="POST", style="display:inline")
+                    button.btn.btn-sm.btn-primary(type="submit")
+                      i.fas.fa-truck
+        else
+          tr
+            td.text-center(colspan="6") No approved requests.

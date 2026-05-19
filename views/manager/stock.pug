@@ -1,0 +1,226 @@
+extends ./layout
+
+block content
+  - var activePage = 'stock'
+  .d-flex.justify-content-between.align-items-center
+    h4 Chick Stock
+    //- Modal trigger button (place this in your dashboard)
+    button.btn.btn-primary.btn-sm.mb-3(type='button' data-bs-toggle='modal' data-bs-target='#chickStockModal')
+      i.bi.bi-plus-lg.me-2
+      | Add Chick Stock
+
+  //- Chick Stock Modal
+  div#chickStockModal.modal.fade(tabindex='-1' aria-labelledby='chickStockModalLabel' aria-hidden='true')
+    div.modal-dialog.modal-dialog-centered
+      div.modal-content
+        div.modal-header
+          h5#chickStockModalLabel.modal-title Add Chick Stock
+          button.btn-close(type='button' data-bs-dismiss='modal' aria-label='Close')
+        div.modal-body
+          form#chickRequestForm(action='/manager/chickstock' method='post' novalidate='')
+            
+            // Number of Chicks
+            .mb-3
+              label.form-label(for='quantity') Number of Chicks
+              .input-group
+                span.input-group-text(style='color: orange;') 
+                  i.bi.bi-list-ol
+                input#quantity.form-control(name='quantity' type='number' min='1' required='')
+              .invalid-feedback Please enter a valid number of chicks.
+
+            // Chick Type
+            .mb-3
+              label.form-label(for='chickType') Chick Type
+              .input-group
+                span.input-group-text(style='color: orange;') 
+                  i.bi.bi-tags
+                select#chickType.form-select(name='chickType' required='')
+                  option(value='') Select Chick Type
+                  option(value='Broiler') Broiler
+                  option(value='Layer') Layer
+              .invalid-feedback Please select a chick type.
+
+            // Breed Preference
+            .mb-3
+              label.form-label(for='breed') Breed Preference
+              .input-group
+                span.input-group-text(style='color: orange;') 
+                  i.bi.bi-shield-plus
+                select#breed.form-select(name='breed' required='')
+                  option(value='') Select breed
+                  option(value='Local') Local
+                  option(value='Exotic') Exotic
+              .invalid-feedback Please select a preferred breed.
+
+            // Stock Date
+            .mb-3
+              label.form-label(for='stockDate') Stocked on
+              .input-group
+                span.input-group-text(style='color: orange;') 
+                  i.bi.bi-calendar-event
+                input#stockDate.form-control(type='date' name='stockDate' required='')
+              .invalid-feedback Please choose a valid delivery date.
+
+            // Age
+            .mb-3
+              label.form-label(for='age') Age in days
+              .input-group
+                span.input-group-text(style='color: orange;') 
+                  i.bi.bi-hourglass-split
+                input#age.form-control(type='number' name='age' min='1' required='')
+              .invalid-feedback Please provide a valid age.
+
+        div.modal-footer
+          button.btn.btn-secondary(type='button' data-bs-dismiss='modal') Close
+          button.btn.btn-primary(type='submit' form='chickRequestForm') Submit Stock
+
+  //- Validation script (keep it as is)
+  script.
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('chickRequestForm');
+      form.addEventListener('submit', function(e) {
+        if (!form.checkValidity()) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+        form.classList.add('was-validated');
+      });
+    });
+
+  .table-responsive.mt-3.table-wrap
+    table.table.table-hover.table-striped.align-middle
+      thead.table-success
+        tr
+          th Chick Type
+          th Breed
+          th Quantity
+          th Age (days)
+          th Stock Date
+          th Actions
+      tbody
+        if stockList && stockList.length
+          each chick in stockList
+            tr
+              td #{chick.chickType}
+              td #{chick.breed}
+              td #{chick.quantity}
+              td #{chick.age}
+              td #{moment(chick.stockDate).format("DD-MM-YYYY")}
+              td
+                
+                a.btn.btn-sm.btn-outline-primary(
+                  href=`/manager/chickstock/${chick._id}/edit`,
+                  title="Edit"
+                )
+                  i.fas.fa-edit
+
+                
+                form(
+                  action=`/manager/chickstock/${chick._id}/delete`,
+                  method="POST",
+                  style="display:inline; margin-left:5px"
+                )
+                  button.btn.btn-sm.btn-outline-danger(type="submit" title="Delete")
+                    i.fas.fa-trash
+        else
+          tr
+            td(colspan='6' class='text-center') No stock records found.
+  .d-flex.justify-content-between.align-items-center.mt-5
+    h4 Feed Stock
+    button.btn.btn-brand.btn-sm(data-bs-toggle="modal", data-bs-target="#feedStockModal")
+      i.bi.bi-box-arrow-in-down.me-2
+      | Add Feed Stock
+
+  .table-responsive.mt-3.table-wrap
+    table.table.table-hover.table-striped.align-middle
+      thead.table-success
+        tr
+          th Quantity (bags)
+          th Stock Date
+          th Supplier
+          th Notes
+          th Actions
+      tbody
+        if feedStocks && feedStocks.length
+          each stock in feedStocks
+            tr
+              td= stock.quantity
+              td= stock.stockDate ? moment(stock.stockDate).format("DD-MM-YYYY") : "N/A"
+              td= stock.supplier
+              td= stock.notes || "—"
+              td
+                // Edit button
+                a.btn.btn-outline-primary.btn-sm(href=`/manager/stock/${stock._id}/edit`, title="Edit")
+                  i.fas.fa-edit
+
+                // Delete form
+                form(action=`/manager/stock/${stock._id}/delete`, method="POST", style="display:inline; margin-left:5px")
+                  button.btn.btn-outline-danger.btn-sm(type="submit", title="Delete")
+                    i.fas.fa-trash
+        else
+          tr
+            td(colspan='5' class='text-center') No stock records found.
+
+  
+  //- Feed Stock Modal
+  div#feedStockModal.modal.fade(tabindex='-1' aria-labelledby='feedStockModalLabel' aria-hidden='true')
+    div.modal-dialog.modal-dialog-centered
+      div.modal-content
+        div.modal-header
+          h5#feedStockModalLabel.modal-title Add Feed Stock
+          button.btn-close(type='button' data-bs-dismiss='modal' aria-label='Close')
+        div.modal-body
+          form#feedStockForm(action='/manager/stock' method='post' novalidate='')
+
+            // Quantity (bags)
+            .mb-3
+              label.form-label(for='quantity') Quantity (bags)
+              .input-group
+                span.input-group-text(style='color: orange;')
+                  i.bi.bi-box-seam
+                input#quantity.form-control(type='number' name='quantity' min='1' required='')
+              .invalid-feedback Please enter a valid quantity.
+
+            // Stock Date
+            .mb-3
+              label.form-label(for='stockDate') Stock Date
+              .input-group
+                span.input-group-text(style='color: orange;')
+                  i.bi.bi-calendar-check
+                input#stockDate.form-control(type='date' name='stockDate' required='')
+              .invalid-feedback Please select a valid date.
+
+            // Supplier
+            .mb-3
+              label.form-label(for='supplier') Supplier
+              .input-group
+                span.input-group-text(style='color: orange;')
+                  i.bi.bi-truck
+                input#supplier.form-control(type='text' name='supplier' required='')
+              .invalid-feedback Supplier name is required.
+
+            // Notes (optional)
+            .mb-3
+              label.form-label(for='notes') Notes (optional)
+              .input-group
+                span.input-group-text(style='color: orange;')
+                  i.bi.bi-journal-text
+                textarea#notes.form-control(name='notes' rows='2')
+
+        div.modal-footer
+          button.btn.btn-secondary(type='button' data-bs-dismiss='modal') Close
+          button.btn.btn-primary(type='submit' form='feedStockForm') Submit Stock
+  script.
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('feedStockForm');
+      form.addEventListener('submit', function(e) {
+        if (!form.checkValidity()) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+        form.classList.add('was-validated');
+      });
+    });         
+
+
+

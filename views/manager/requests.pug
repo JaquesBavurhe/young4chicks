@@ -1,0 +1,57 @@
+extends ./layout
+
+block content
+  - var activePage = 'requests'
+  h4 Pending Requests
+
+  .table-responsive.mt-3.table-wrap
+    table.table.table-hover.table-striped.align-middle
+      thead.table-warning
+        tr
+          th Farmer
+          th Type
+          th Qty
+          th Farmer Type
+          th Date
+          th
+      tbody
+        each req in pendingRequests
+          tr
+            td= req.user ? req.user.fullname : 'Unknown'         
+            td= req.chickType          
+            td= req.quantity
+            td= req.farmerType    
+            td= req.requestDate.toLocaleDateString()
+            td.text-center
+                form(action=`/manager/requests/${req._id}/approve` method="POST" style="display:inline")
+                  button.btn.btn-success.btn-sm(type="submit")
+                    i.fas.fa-check.me-1
+                    | Approve
+                form(action=`/manager/requests/${req._id}/reject` method="POST" style="display:inline; margin-left:5px")
+                  button.btn.btn-danger.btn-sm(type="submit")
+                    i.fas.fa-times.me-1
+                    | Reject
+  
+  h4.mt-5 Approved Requests
+
+  .table-responsive.mt-3.table-wrap
+    table.table.table-hover.table-striped.align-middle
+      thead.table-success
+        tr
+          th Farmer
+          th Type
+          th Qty
+          th Farmer Type
+          th Date
+      tbody
+        if approvedRequests.length
+          each req in approvedRequests
+            tr
+              td= req.user ? req.user.fullname : "N/A"
+              td= req.chickType
+              td= req.quantity
+              td= req.farmerType
+              td= req.requestDate.toLocaleDateString()
+        else
+          tr
+            td(colspan="5").text-center.text-muted No approved requests yet                  

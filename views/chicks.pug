@@ -1,0 +1,65 @@
+extends  layout 
+block content 
+  header 
+        form.d-flex(role='search' )
+          input.form-control.me-2(type='search' placeholder='Search' aria-label='Search')
+          button.btn.btn-outline-success(type='submit') Search
+  .card.p-4.shadow-lg.mx-auto.mt-5(style='width: 100%; max-width: 500px;')
+    .mb-3.text-center
+      a(href='index.html')
+        img(src='/images/logo/horizontal logo.png' alt='Young4ChickS Logo' height='50')
+    h4.mb-3.text-center Chick Request Form
+    form#chickRequestForm(action='/addChicks' method='post' novalidate='')
+      // Number of Chicks
+      .mb-3
+        label.form-label(for='quantity') Number of Chicks
+        input#quantity.form-control(name='quantity' type='number' min='1' max = (isStarter? 100 : 500) required='')
+        small.form-text-text-muted
+          | maximum: #{isStarter? '100' : '500'} chicks 
+        .invalid-feedback Please enter a valid number of chicks.
+      // Breed Preference
+      .mb-3
+        label.form-label(for='chickType') Chick type
+        select#chickType.form-select(name='chickType' required='')
+          option(value='') Select breed
+          option(value='Broiler') Broiler
+          option(value='Layer') Layer
+        .invalid-feedback Please select a chick type.
+      .mb-3
+        label.form-label(for='breed') Breed Preference
+        select#breed.form-select(name='breed' required='')
+          option(value='') Select breed
+          option(value='Local') Local
+          option(value='Exotic') Exotic
+        .invalid-feedback Please select a preferred breed.
+      // Request Date
+      .mb-3
+        label.form-label(for='requestDate') Preferred Delivery Date
+        input#deliveryDate.form-control(type='date' name='requestDate' required='')
+        .invalid-feedback Please choose a valid delivery date.
+      //- //unit price
+      //- .mb-3
+      //-   label.form-label(for='requestDate') Preferred Delivery Date
+      //-   input#deliveryDate.form-control(type='date' name='requestDate' required='')
+      .mb-3
+        label.form-label(for='farmerType') Type of farmer
+        .form-check 
+          .input.form-check-input#starter(type="radio" name = 'farmerType', value = "starter" checked = (isStarter? "checked" : false))
+          label.form-check-label(for="starter") Starter Farmer (Max 100)
+        .form-check 
+          .input.form-check-input#returning(type="radio" name = 'farmerType', value = "returning" checked = (isStarter? false : 'checked'))
+          label.form-check-label(for="returning") Returning Farmer (Max 500)  
+      // farmer Type
+      .mb-3
+        label.form-label(for='farmerType') Type of farmer
+        select#farmerType.form-select(required='' name= 'farmerType')
+          option(value='') Select farmer type
+          option(value='Starter') Starter
+          option(value='Returning') Returning
+        .invalid-feedback Please select the purpose of rearing.
+      // Notes
+      .mb-3
+        label.form-label(for='notes') Additional Notes (optional)
+        textarea#notes.form-control(name='notes' rows='3')
+      button.btn.btn-primary.w-100(type='submit') Submit Request
+  script(src='/js/formHandler.js')

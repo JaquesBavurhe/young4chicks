@@ -1,0 +1,59 @@
+extends ./layout
+
+block content
+  - var activePage = 'dashboard'
+
+  .container-fluid
+    h1.mb-4 Dashboard
+
+  // Overview cards
+  .row
+    each card in overviewData
+    
+      .col-md-4.mb-3
+        .card.shadow-sm.rounded-lg
+          .card-body.text-center
+            h6.card-title.text-muted= card.title
+            h4.fw-bold= card.value
+
+  hr.my-4
+
+  h5.mb-3 Pending Chick Requests
+
+  if pendingRequests.length
+    .table-responsive.mt-3.table-wrap
+      table.table.table-hover.table-striped.align-middle
+        thead.table-dark
+          tr
+            th Farmer
+            th Chick Type
+            th Breed
+            th Qty
+            th Farmer Type
+            th Date
+            th.text-center Actions
+        tbody
+          each req in pendingRequests
+            tr
+              td= req.user ? req.user.fullname : "Unknown"
+              td= req.chickType
+              td= req.breed
+              td= req.quantity
+              td= req.farmerType
+              td= req.requestDate.toLocaleDateString()
+              td.text-center
+                form(action=`/manager/requests/${req._id}/approve` method="POST" style="display:inline")
+                  button.btn.btn-success.btn-sm(type="submit")
+                    i.fas.fa-check.me-1
+                    | Approve
+                form(action=`/manager/requests/${req._id}/reject` method="POST" style="display:inline; margin-left:5px")
+                  button.btn.btn-danger.btn-sm(type="submit")
+                    i.fas.fa-times.me-1
+                    | Reject
+  else
+    .alert.alert-info.mt-3.text-center No pending requests at the moment.
+
+
+
+  
+  
