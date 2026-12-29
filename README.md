@@ -9,7 +9,7 @@
   <img src="./preview4.png" alt="Young4ChickS preview 4" width="48%" />
 </p>
 
-Young4ChickS is a poultry management web application built to support brooder operations, farmer onboarding, chick stock handling, and request tracking in one place. The platform is designed around role-based access for farmers, brooder managers, and sales representatives.
+Young4Chicks is a poultry management web application built to support brooder operations, farmer onboarding, chick stock handling, and request tracking in one place. The platform is designed around role-based access for farmers, brooder managers, and sales representatives.
 
 ## Overview
 
