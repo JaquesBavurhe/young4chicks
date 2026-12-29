@@ -32,7 +32,7 @@ The application uses an Express.js server with Pug templates for rendering views
 - Mongoose
 - Passport
 - Passport Local Mongoose
-- Pug
+- Pug templating engine
 - dotenv
 - moment
 
