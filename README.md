@@ -17,7 +17,7 @@ The application uses an Express.js server with Pug templates for rendering views
 
 ## Key Features
 
-- Role-based user registration and login for `farmer`, `brooderManager`, and `salesRep`
+- Role-based user registration and login for `farmer`, `brooderManager`, and `salesRepresentative`
 - Farmer onboarding with profile details such as NIN, phone number, location, and farmer type
 - Chick stock capture and stock listing workflows
 - Chick request submission flow for authenticated farmers
